@@ -1,0 +1,82 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-370-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3700",
+  "ontologySha256": "ad8ea8fbde343815ec4b03bc8c9fd300aae69695bfced2f8e2ebea695b9b5791",
+  "ontologyMetadataSha256": "d367c6c3a727529535eaeba68658bc0cf1b71688a856bbb023647e6046ffece9",
+  "sdkTreeSha256": "890f987b92042673205da922d774087ec52e0e4d7951725c15d5aed23e6b9fb6",
+  "fileCount": 18,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "843b626452eed29306bd3b58228e61ae2cd48895ac828485a2c64002d68db582"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2dab121beff3ad38af8974d9d20c86b8a907e81dc39bdb201ff33e788406653a"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c28e6bcb72dee2c604804a8f799da7ea6da460c8dcd2dd9aa1a864d95e5aa723"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafetyConcern.ts",
+      "sha256": "23a5346572bd66e75daec64b0afe0ebc740b0e6affd34c8fd374b128eac83684"
+    },
+    {
+      "path": "sdk/ontology/actions/generateAdvisoryRecommendation.ts",
+      "sha256": "cb5a6fa11ae79c54cffd5a2b67796cbd4b285d0543f81f75e730d59858ce2523"
+    },
+    {
+      "path": "sdk/ontology/actions/logSewerageIntake.ts",
+      "sha256": "04e4807cfeec9227315bdc3adab61b2a0f9df4c707bc8cb6b6675576992226d7"
+    },
+    {
+      "path": "sdk/ontology/actions/recordGovernanceDecision.ts",
+      "sha256": "bef9832b1a4b94d079bd756aa0f9fa87638aa15d1f517022698b869e8343070f"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleMaintenanceTask.ts",
+      "sha256": "3f7e5473cdb7e40689ac2fd3c411f25f5f5bc0e2f755361cc446ddea0a8273e9"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "2beef3c26889a2ac8a320ecfde7ee107e938267688b8b76d14753bb56d28ea27"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "521206f1a33e6e718fe1588ee06fb25ae3506b9476c397a7089a95437349b49f"
+    },
+    {
+      "path": "sdk/ontology/objects/AdvisoryRecommendation.ts",
+      "sha256": "6b8a4fdff938ecbdefcc31bd0877ae59d6cf4fad0933407e3a66f725af40120d"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceDecision.ts",
+      "sha256": "c168ce343d8269bd8a3cff7ba3a8f35170cf4f50aaf77d92fdcd8a9a887c761b"
+    },
+    {
+      "path": "sdk/ontology/objects/MaintenanceSchedule.ts",
+      "sha256": "e0d0bca9e472666b917aaae6e7c5060f86f17876ab93cd2366395ff24cc43779"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyConcernFlag.ts",
+      "sha256": "8b4edec34fd98b00718954fb35d652eed6678e56157dd6307f32135a6e99bcfe"
+    },
+    {
+      "path": "sdk/ontology/objects/SewerageIntakeRecord.ts",
+      "sha256": "b9d653610db82b5523b4f9a4a10ba52dd804637e6b1a3195e56d11a997080548"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
