@@ -1,0 +1,108 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3700
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.sewerageopscoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3700")
+  (:iri-base "https://itonami.cloud/ns/sewerage-ops-coordination#")
+
+  (class :sewerage-ops-coordination/SewerageIntakeRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:sewerage-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :sewerage-ops-coordination/entityId)
+    (:required [:sewerage-ops-coordination/entityId :sewerage-ops-coordination/flowRateLitersPerSecond :sewerage-ops-coordination/inspectionType :sewerage-ops-coordination/reporterIdentity :sewerage-ops-coordination/submittedAt :sewerage-ops-coordination/isOverflowReport])
+    (:invariant "Every SewerageIntakeRecord must have a non-empty reporterIdentity and a submittedAt timestamp; flowRateLitersPerSecond must be non-negative.")
+    (:meaning "Defines the structural contract for intake records entering the sewerage coordination pipeline."))
+
+  (class :sewerage-ops-coordination/MaintenanceSchedule
+    (:extends [:kotoba/Resource])
+    (:implements [:sewerage-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :sewerage-ops-coordination/entityId)
+    (:required [:sewerage-ops-coordination/entityId :sewerage-ops-coordination/taskType :sewerage-ops-coordination/scheduledStart :sewerage-ops-coordination/scheduledEnd :sewerage-ops-coordination/assignedCrewId :sewerage-ops-coordination/isCompleted])
+    (:invariant "No GovernanceDecision may be recorded with a decidedAt timestamp unless approverIdentity is present and non-empty.")
+    (:meaning "Enforces the human-approval interrupt in the langgraph-clj StateGraph between govern and decide phases."))
+
+  (class :sewerage-ops-coordination/SafetyConcernFlag
+    (:extends [:kotoba/Resource])
+    (:implements [:sewerage-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :sewerage-ops-coordination/entityId)
+    (:required [:sewerage-ops-coordination/entityId :sewerage-ops-coordination/concernType :sewerage-ops-coordination/severityLevel :sewerage-ops-coordination/locationDescriptor :sewerage-ops-coordination/flaggedAt :sewerage-ops-coordination/isResolved])
+    (:invariant "A SafetyConcernFlag with severityLevel equal to 5 must have a linked GovernanceDecision with decisionOutcome 'escalate' within 24 hours of f")
+    (:meaning "Governs the escalation path when a SafetyConcernFlag reaches critical severity and requires immediate coordination."))
+
+  (class :sewerage-ops-coordination/GovernanceDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:sewerage-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :sewerage-ops-coordination/entityId)
+    (:required [:sewerage-ops-coordination/entityId :sewerage-ops-coordination/decisionOutcome :sewerage-ops-coordination/rationaleText :sewerage-ops-coordination/approverIdentity :sewerage-ops-coordination/decidedAt :sewerage-ops-coordination/requiresFollowUp])
+    (:invariant "Every AdvisoryRecommendation must reference a valid sourceIntakeId that corresponds to an existing SewerageIntakeRecord.")
+    (:meaning "Ensures traceability from intake data through advisory recommendations to final governance decisions."))
+
+  (class :sewerage-ops-coordination/AdvisoryRecommendation
+    (:extends [:kotoba/Resource])
+    (:implements [:sewerage-ops-coordination/DomainGovernedArtifact])
+    (:primary-key :sewerage-ops-coordination/entityId)
+    (:required [:sewerage-ops-coordination/entityId :sewerage-ops-coordination/recommendationType :sewerage-ops-coordination/confidenceScore :sewerage-ops-coordination/sourceIntakeId :sewerage-ops-coordination/generatedAt :sewerage-ops-coordination/isAccepted])
+    (:invariant "A MaintenanceSchedule with isCompleted set to true must have scheduledEnd set to a timestamp that is not earlier than scheduledStart.")
+    (:meaning "Tracks the lifecycle of maintenance tasks from scheduling through completion within the audit ledger."))
+
+  (relation :sewerage-ops-coordination/intakeTriggeredAdvisory
+    (:from :sewerage-ops-coordination/SewerageIntakeRecord)
+    (:to :sewerage-ops-coordination/AdvisoryRecommendation)
+    (:foreign-key :sewerage-ops-coordination/entityId))
+
+  (relation :sewerage-ops-coordination/advisoryInformedDecision
+    (:from :sewerage-ops-coordination/AdvisoryRecommendation)
+    (:to :sewerage-ops-coordination/GovernanceDecision)
+    (:foreign-key :sewerage-ops-coordination/entityId))
+
+  (relation :sewerage-ops-coordination/decisionScheduledMaintenance
+    (:from :sewerage-ops-coordination/GovernanceDecision)
+    (:to :sewerage-ops-coordination/MaintenanceSchedule)
+    (:foreign-key :sewerage-ops-coordination/entityId))
+
+  (relation :sewerage-ops-coordination/intakeFlaggedSafetyConcern
+    (:from :sewerage-ops-coordination/SewerageIntakeRecord)
+    (:to :sewerage-ops-coordination/SafetyConcernFlag)
+    (:foreign-key :sewerage-ops-coordination/entityId))
+
+  (relation :sewerage-ops-coordination/safetyConcernPrioritizedMaintenance
+    (:from :sewerage-ops-coordination/SafetyConcernFlag)
+    (:to :sewerage-ops-coordination/MaintenanceSchedule)
+    (:foreign-key :sewerage-ops-coordination/entityId))
+
+  (action :sewerage-ops-coordination/log-sewerage-intake
+    (:target :sewerage-ops-coordination/SewerageIntakeRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new sewerage intake record capturing flow-rate, inspection, or maintenance data from field operations."))
+
+  (action :sewerage-ops-coordination/schedule-maintenance-task
+    (:target :sewerage-ops-coordination/MaintenanceSchedule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update a maintenance schedule entry for pipe inspection, pump maintenance, or sewer cleaning."))
+
+  (action :sewerage-ops-coordination/flag-safety-concern
+    (:target :sewerage-ops-coordination/SafetyConcernFlag)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Raise a safety concern flag for overflow, blockage, or infrastructure degradation requiring coordination."))
+
+  (action :sewerage-ops-coordination/record-governance-decision
+    (:target :sewerage-ops-coordination/GovernanceDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Commit or hold a governance decision following the advise-govern-decide workflow phase with human approval."))
+
+  (action :sewerage-ops-coordination/generate-advisory-recommendation
+    (:target :sewerage-ops-coordination/AdvisoryRecommendation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce an advisory recommendation from the SewerOpsAdvisor based on intake data and historical operational patterns."))
+
+)
