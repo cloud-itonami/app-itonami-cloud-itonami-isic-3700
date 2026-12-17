@@ -1,5 +1,6 @@
-export { AdvisoryRecommendation } from './objects/AdvisoryRecommendation.js';
-export { GovernanceDecision } from './objects/GovernanceDecision.js';
-export { MaintenanceSchedule } from './objects/MaintenanceSchedule.js';
-export { SafetyConcernFlag } from './objects/SafetyConcernFlag.js';
-export { SewerageIntakeRecord } from './objects/SewerageIntakeRecord.js';
+export { RepositoryAnchor } from './objects/RepositoryAnchor.js';
+export { Isic3700ConceptNode } from './objects/Isic3700ConceptNode.js';
+export { Isic3700CrosswalkEdge } from './objects/Isic3700CrosswalkEdge.js';
+export { Isic3700Receipt } from './objects/Isic3700Receipt.js';
+export { Isic3700SchemeEntry } from './objects/Isic3700SchemeEntry.js';
+export { BunruiTaikeiScheme } from './objects/BunruiTaikeiScheme.js';
